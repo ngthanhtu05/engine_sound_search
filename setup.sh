@@ -7,5 +7,6 @@ PY=$(command -v python3 || command -v python) || { echo "[LỖI] Chưa cài Pyth
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+[ -f .env ] || cp .env.example .env
 [ -d data/audio ] || echo "[CẢNH BÁO] Chưa thấy data/audio – hãy giải nén engine_db_audio.zip vào thư mục này."
 echo "Xong. Bước tiếp: ./setup_db.sh (cần Docker) rồi ./run_demo.sh"

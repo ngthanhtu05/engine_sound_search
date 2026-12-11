@@ -12,3 +12,6 @@ data/queries/
 # Thư mục công cụ, không thuộc dự án
 .github/modernize/
 .claude/
+
+# Biến môi trường cục bộ (mật khẩu CSDL): chỉ đưa .env.example lên git
+.env

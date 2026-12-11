@@ -1,8 +1,28 @@
 """Kết nối PostgreSQL, tạo lược đồ và nạp dữ liệu."""
-import os, sys, json, numpy as np, pandas as pd, psycopg
+import os, re, sys, json, numpy as np, pandas as pd, psycopg
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DSN = os.environ.get("ENGINE_DB_DSN", "host=localhost port=5433 user=postgres password=postgres dbname=engine_sound_db connect_timeout=3")
+
+
+def load_env(path=os.path.join(ROOT, ".env")):
+    """Đọc .env (dạng KEY=VALUE) vào biến môi trường; biến đã đặt sẵn trong hệ thống được ưu tiên."""
+    if not os.path.exists(path):
+        return
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_env()
+E = os.environ.get
+DSN = E("ENGINE_DB_DSN") or (f"host={E('POSTGRES_HOST', 'localhost')} port={E('POSTGRES_PORT', '5433')} "
+                             f"user={E('POSTGRES_USER', 'postgres')} password={E('POSTGRES_PASSWORD', 'postgres')} "
+                             f"dbname={E('POSTGRES_DB', 'engine_sound_db')}")
+if "connect_timeout" not in DSN:
+    DSN += " connect_timeout=3"
+DSN_SAFE = re.sub(r"password=\S+", "password=***", DSN)  # dùng khi in thông báo lỗi, không lộ mật khẩu
 sys.path.insert(0, os.path.dirname(__file__))
 import features as F
 
@@ -73,9 +93,9 @@ def wait_for_db(timeout=60):
             connect().close(); return
         except Exception as e:
             if time.time() - t0 > timeout:
-                raise SystemExit(f"Không kết nối được CSDL ({DSN}).\nLỗi: {e}\n"
+                raise SystemExit(f"Không kết nối được CSDL ({DSN_SAFE}).\nLỗi: {e}\n"
                                  "Kiểm tra: Docker Desktop đã chạy chưa? Đã chạy 'docker compose up -d' chưa? "
-                                 "Hoặc đặt biến ENGINE_DB_DSN cho đúng CSDL của bạn.")
+                                 "Hoặc sửa file .env (xem .env.example) cho đúng CSDL của bạn.")
             print("Đang chờ CSDL khởi động…"); time.sleep(3)
 
 

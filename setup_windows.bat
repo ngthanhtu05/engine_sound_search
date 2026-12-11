@@ -11,6 +11,7 @@ if not exist .venv (
 call .venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 pip install -r requirements.txt || (echo [LOI] Cai thu vien that bai & pause & exit /b 1)
+if not exist .env copy .env.example .env >nul
 if not exist data\audio (echo [CANH BAO] Chua thay data\audio - hay giai nen engine_db_audio.zip vao thu muc nay.)
 echo.
 echo ===== Xong. Buoc tiep: setup_db.bat (can Docker Desktop) roi run_demo.bat =====

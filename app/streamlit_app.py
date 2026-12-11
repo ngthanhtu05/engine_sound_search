@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 import features as F
 from search import EngineSearch, GROUPS
-from db import DSN
+from db import DSN_SAFE
 
 st.set_page_config(page_title="Phòng âm thanh · Tiếng động cơ", page_icon=":material/graphic_eq:", layout="wide")
 st.html(Path(__file__).with_name("interface.css"))
@@ -79,7 +79,7 @@ try:
     eng = engine()
     n_db, db_types = eng.catalog()
 except Exception as err:
-    st.error(f"Chưa kết nối được CSDL PostgreSQL ({DSN}). Bật Docker Desktop, chạy `docker compose up -d` "
+    st.error(f"Chưa kết nối được CSDL PostgreSQL ({DSN_SAFE}). Bật Docker Desktop, chạy `docker compose up -d` "
              f"rồi `python src/db.py` để nạp dữ liệu.\n\nLỗi: {err}")
     st.stop()
 st.html(f'<header class="masthead"><div class="brand"><span class="brand-icon" aria-hidden="true">'

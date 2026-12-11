@@ -126,7 +126,11 @@ run_demo.bat        :: mở http://localhost:8501
 ./setup.sh && ./setup_db.sh && ./run_demo.sh
 ```
 
-CSDL mặc định chạy ở `localhost:5433` (user/pass `postgres`/`postgres`, database `engine_sound_db`). Muốn dùng CSDL khác thì đặt biến môi trường `ENGINE_DB_DSN`.
+**Cấu hình CSDL** nằm trong file `.env`. Script cài đặt tự tạo file này từ `.env.example`; `docker compose` và `src/db.py` cùng đọc nó. Mặc định CSDL chạy ở `localhost:5433` (user/pass `postgres`/`postgres`, database `engine_sound_db`).
+
+- Muốn dùng CSDL ở máy khác: đặt `ENGINE_DB_DSN` trong `.env`.
+- `.env` không được đưa lên git.
+- Đổi user hay mật khẩu sau khi CSDL đã được tạo thì phải chạy `docker compose down -v` (xoá dữ liệu cũ) rồi chạy lại `setup_db`.
 
 **Tìm kiếm từ dòng lệnh**
 

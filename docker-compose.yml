@@ -1,15 +1,16 @@
 # PostgreSQL 16 + pgvector cho CSDL tiếng động cơ
-# Chạy: docker compose up -d   →   CSDL ở localhost:5433 (user/pass: postgres/postgres)
+# Chạy: docker compose up -d   →   CSDL ở localhost:${POSTGRES_PORT} (mặc định 5433)
+# Thông số lấy từ file .env (xem .env.example); thiếu .env thì dùng giá trị mặc định bên dưới.
 name: engine_sound_search   # tên dự án Docker cố định, không phụ thuộc tên thư mục
 services:
   db:
     image: pgvector/pgvector:0.8.7-pg16   # ghim phiên bản: PostgreSQL 16 + pgvector 0.8.7
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: engine_sound_db
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-engine_sound_db}
     ports:
-      - "5433:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 volumes:
