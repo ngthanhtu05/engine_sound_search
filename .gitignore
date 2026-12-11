@@ -1,0 +1,14 @@
+# Môi trường ảo và file tạm của Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dữ liệu tải về và âm thanh (~150 MB): phát hành riêng qua engine_db_audio.zip
+downloads/
+data/audio/
+data/queries/
+*.zip
+
+# Thư mục công cụ, không thuộc dự án
+.github/modernize/
+.claude/
